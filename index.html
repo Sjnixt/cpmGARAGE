@@ -22,7 +22,10 @@
           <a class="nav-link active" href="#ilanlar">İlanları keşfet</a>
           <a class="nav-link" href="#nasil-calisir">Nasıl çalışır?</a>
         </nav>
-        <a class="button button-small button-outline" href="#ilan-ver"><span aria-hidden="true">＋</span> İlan ver</a>
+        <div class="account-actions">
+          <button class="button button-small button-quiet" id="inbox-button" type="button" hidden>Mesajlar <span id="unread-count" class="unread-count" hidden>0</span></button>
+          <button class="button button-small button-outline" id="account-button" type="button">Giriş yap</button>
+        </div>
       </header>
 
       <main>
@@ -105,6 +108,7 @@
                 <option value="price-desc">Fiyat: yüksekten düşüğe</option>
               </select>
             </label>
+            <button class="button button-small button-outline mine-toggle" id="mine-toggle" type="button" hidden>İlanlarım</button>
           </div>
           <div id="connection-notice" class="connection-notice" role="status" hidden></div>
           <div id="listing-grid" class="listing-grid" aria-live="polite">
@@ -124,8 +128,8 @@
               <div><span class="form-kicker">YENİ İLAN</span><h3>Aracını tanıt</h3></div>
               <span class="form-step">01 <i>/</i> 01</span>
             </div>
-            <label class="form-label" for="seller-input">Oyuncu adın <span>*</span></label>
-            <input class="form-input" id="seller-input" name="seller" placeholder="Oyundaki kullanıcı adın" maxlength="32" required>
+            <div id="account-hint" class="account-hint">İlan yayınlamak için ücretsiz hesap oluştur veya giriş yap. <button class="inline-button" id="form-login-button" type="button">Giriş yap</button></div>
+            <input id="seller-input" name="seller" type="hidden">
             <label class="form-label" for="title-input">Araç adı <span>*</span></label>
             <input class="form-input" id="title-input" name="title" placeholder="Örn. BMW M4 Competition" maxlength="70" required>
             <div class="form-row">
@@ -141,6 +145,7 @@
             <label class="form-label" for="description-input">Açıklama <span>*</span></label>
             <textarea class="form-input form-textarea" id="description-input" name="description" placeholder="Aracının özelliklerini, modifiyelerini ve takas durumunu yaz..." maxlength="500" required></textarea>
             <button class="button button-primary submit-button" type="submit">İlanı yayınla <span aria-hidden="true">↗</span></button>
+            <button class="button button-quiet cancel-edit-button" id="cancel-edit-button" type="button" hidden>Düzenlemeyi iptal et</button>
             <p id="form-message" class="form-message" role="status"></p>
             <p class="form-disclaimer">İlan yayınlayarak CPM2 topluluk kurallarına uyacağını kabul edersin.</p>
           </form>
@@ -163,5 +168,86 @@
         <span class="footer-right">Bağımsız topluluk projesi <span class="footer-dot">•</span> 2026</span>
       </footer>
     </div>
+
+    <dialog class="app-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="dialog-surface">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Kapat">×</button>
+        <span class="form-kicker">CPMGARAGE HESABI</span>
+        <h2 id="auth-title">Garaja katıl<span class="text-accent">.</span></h2>
+        <p class="dialog-subtitle">İlan ver, profilini oluştur ve oyuncularla konuş.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Giriş yap</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup">Hesap oluştur</button>
+        </div>
+        <form id="login-form" class="dialog-form">
+          <label class="form-label" for="login-email">E-posta</label>
+          <input class="form-input" id="login-email" name="email" type="email" autocomplete="email" required>
+          <label class="form-label" for="login-password">Şifre</label>
+          <input class="form-input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary submit-button" type="submit">Giriş yap <span aria-hidden="true">→</span></button>
+          <p class="form-message" role="status"></p>
+        </form>
+        <form id="signup-form" class="dialog-form" hidden>
+          <label class="form-label" for="signup-username">Oyuncu adı</label>
+          <input class="form-input" id="signup-username" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="Örn. DriftKral34" required>
+          <label class="form-label" for="signup-email">E-posta</label>
+          <input class="form-input" id="signup-email" name="email" type="email" autocomplete="email" required>
+          <label class="form-label" for="signup-password">Şifre <small>En az 8 karakter</small></label>
+          <input class="form-input" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="button button-primary submit-button" type="submit">Ücretsiz hesap oluştur <span aria-hidden="true">↗</span></button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+      <div class="dialog-surface">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Kapat">×</button>
+        <span class="form-kicker">OYUNCU PROFİLİ</span>
+        <h2 id="profile-title">Profilim<span class="text-accent">.</span></h2>
+        <form id="profile-form" class="dialog-form">
+          <label class="form-label" for="profile-username">Oyuncu adı</label>
+          <input class="form-input" id="profile-username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required>
+          <label class="form-label" for="profile-bio">Hakkımda <small>İsteğe bağlı</small></label>
+          <textarea class="form-input form-textarea" id="profile-bio" name="bio" maxlength="240" placeholder="Garajını ve oyun tarzını anlat..."></textarea>
+          <button class="button button-primary submit-button" type="submit">Profili kaydet</button>
+          <p class="form-message" role="status"></p>
+        </form>
+        <button class="button button-quiet signout-button" id="signout-button" type="button">Çıkış yap</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog public-profile-dialog" id="public-profile-dialog" aria-labelledby="public-profile-title">
+      <div class="dialog-surface">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Kapat">×</button>
+        <span class="profile-avatar-large" id="public-profile-avatar">?</span>
+        <span class="form-kicker">CPMGARAGE OYUNCUSU</span>
+        <h2 id="public-profile-title">Oyuncu profili</h2>
+        <p class="profile-bio" id="public-profile-bio">Henüz profil açıklaması yok.</p>
+        <button class="button button-primary submit-button" id="profile-message-button" type="button">Mesaj gönder <span aria-hidden="true">↗</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
+      <div class="dialog-surface chat-surface">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Kapat">×</button>
+        <div class="chat-layout">
+          <aside class="inbox-pane">
+            <span class="form-kicker">GARAJ SOHBETLERİ</span>
+            <h2 id="chat-title">Mesajlar<span class="text-accent">.</span></h2>
+            <div id="inbox-list" class="inbox-list"><p class="chat-empty">Mesajlar yükleniyor...</p></div>
+          </aside>
+          <section class="conversation-pane">
+            <div id="conversation-header" class="conversation-header"><span>Bir sohbet seç veya ilan sahibine mesaj gönder.</span></div>
+            <div id="conversation-messages" class="conversation-messages"><p class="chat-empty">Mesajların burada görünecek.</p></div>
+            <form id="message-form" class="message-form">
+              <label class="visually-hidden" for="message-input">Mesajın</label>
+              <input class="form-input" id="message-input" name="body" maxlength="1000" placeholder="Mesajını yaz..." autocomplete="off" disabled required>
+              <button class="button button-primary" type="submit" aria-label="Mesaj gönder" disabled>Gönder</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
