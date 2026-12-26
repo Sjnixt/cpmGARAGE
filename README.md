@@ -14,6 +14,8 @@ Repo, `main` dalına gönderilen her değişiklikte GitHub Actions ile GitHub Pa
 
 Site GitHub Pages üzerinde herkese açık. Gerçek kullanıcı hesabı, ortak ilan ve özel mesaj özellikleri için ücretsiz bir Supabase projesini bir kez bağlamak gerekir:
 
+Supabase bağlanana kadar ana sayfada görsel amaçlı, örnek olduğu açıkça belirtilen araç ilanları gösterilir. Bu örnekler gerçek satış ilanı değildir.
+
 1. Supabase'de ücretsiz proje oluştur.
 2. **SQL Editor** içinde `supabase/schema.sql` dosyasının tamamını çalıştır.
 3. **Authentication → URL Configuration → Site URL** ve **Redirect URLs** alanlarına `https://sjnixt.github.io/cpmGARAGE/` adresini ekle.

@@ -181,7 +181,7 @@
 
   function ensureBackend() {
     if (backendReady) return true;
-    setNotice("Hesap açma, ortak ilan ve mesajlaşma özellikleri için ücretsiz Supabase bağlantısı kurulmalı. Kurulum adımları GitHub deposundaki README dosyasında.", true);
+    setNotice("Görsel demo: Aşağıdaki araçlar örnek ilandır. Kayıt, ortak ilan ve mesajlaşma bu sürümde etkin değil.");
     return false;
   }
 
@@ -202,7 +202,8 @@
       seller: joinedProfile?.username || row.seller || "Oyuncu",
       profile_bio: joinedProfile?.bio || "",
       image_url: row.image_url || "",
-      created_at: row.created_at
+      created_at: row.created_at,
+      is_demo: Boolean(row.is_demo)
     };
   }
 
@@ -210,7 +211,25 @@
     try {
       const saved = JSON.parse(localStorage.getItem(localStorageKey) || "[]");
       if (!Array.isArray(saved)) throw new Error("Kayıtlı ilan verisi geçersiz.");
-      return saved.map((row) => ({ ...row, owner_id: null }));
+      if (saved.length) return saved.map((row) => ({ ...row, owner_id: null, is_demo: false }));
+      const now = Date.now();
+      return [
+        {
+          id: "demo-listing-1", owner_id: null, seller: "Apex_34", title: "Streetline S2",
+          description: "Stage 2 turbo, özel jant seti ve temiz iç tasarım. Takas konuşulur.",
+          price: 2450000, image_url: "", created_at: new Date(now - 1000 * 60 * 18).toISOString(), is_demo: true
+        },
+        {
+          id: "demo-listing-2", owner_id: null, seller: "MertGarage", title: "RZ Coupe Night",
+          description: "Koyu gri kaplama, ayarlı süspansiyon ve yeni performans lastikleri.",
+          price: 1820000, image_url: "", created_at: new Date(now - 1000 * 60 * 60 * 3).toISOString(), is_demo: true
+        },
+        {
+          id: "demo-listing-3", owner_id: null, seller: "LunaDrive", title: "Vortex RS",
+          description: "Güçlü motor, dengeli yol tutuşu. Garajımda yer açmak için satıyorum.",
+          price: 3150000, image_url: "", created_at: new Date(now - 1000 * 60 * 60 * 9).toISOString(), is_demo: true
+        }
+      ];
     } catch (error) {
       console.error("Could not read local listings:", error);
       return [];
@@ -254,12 +273,12 @@
         : "";
       const contactButton = isMine
         ? `<span class="listing-action">Senin ilanını</span>`
-        : `<button class="listing-action primary" type="button" data-message-listing="${escapeHtml(listing.id)}" data-message-owner="${escapeHtml(listing.owner_id || "")}" data-message-name="${seller}" data-message-title="${title}" ${listing.owner_id ? "" : "disabled"}>Satıcıya mesaj</button>`;
+        : `<button class="listing-action primary" type="button" data-message-listing="${escapeHtml(listing.id)}" data-message-owner="${escapeHtml(listing.owner_id || "")}" data-message-name="${seller}" data-message-title="${title}">Satıcıya mesaj</button>`;
       const manageButtons = isMine
         ? `<button class="listing-action" type="button" data-edit-listing="${escapeHtml(listing.id)}">Düzenle</button><button class="listing-action danger" type="button" data-delete-listing="${escapeHtml(listing.id)}">Sil</button>`
         : "";
       return `<article class="listing-card">
-        <div class="listing-photo">${photo}<span class="listing-chip">SATILIK</span></div>
+        <div class="listing-photo">${photo}<span class="listing-chip">${listing.is_demo ? "ÖRNEK İLAN" : "SATILIK"}</span></div>
         <div class="listing-body">
           <div class="listing-title-row"><h3 class="listing-title">${title}</h3><span class="listing-price">${formatPrice(listing.price)}</span></div>
           <p class="listing-description">${description}</p>
@@ -322,8 +341,8 @@
     showDialog(authDialog);
     setAuthTab(tab);
     if (!backendReady) {
-      setFormMessage(loginForm, "Hesap sistemi kurulmak üzere. Supabase bağlantısı eklenince burada kayıt olabileceksin.", true);
-      setFormMessage(signupForm, "Hesap sistemi kurulmak üzere. Supabase bağlantısı eklenince burada kayıt olabileceksin.", true);
+      setFormMessage(loginForm, "Bu görsel demoda hesap açma ve giriş etkin değil.", true);
+      setFormMessage(signupForm, "Bu görsel demoda hesap açma ve giriş etkin değil.", true);
     }
   }
 
@@ -769,7 +788,7 @@
 
   async function initialize() {
     if (!backendReady) {
-      setNotice("Topluluk özellikleri için Supabase veritabanı henüz bağlanmadı. Hesap, ortak ilan, profil ve mesajlaşma sistemi kurulum bekliyor.", true);
+      setNotice("Görsel demo: Aşağıdaki araçlar örnek ilandır. Kayıt, ortak ilan ve mesajlaşma bu sürümde etkin değil.");
       listings = localListings();
       updateAccountUi();
       return;
@@ -843,7 +862,11 @@
     }
     const messageButton = event.target.closest("[data-message-listing]");
     if (messageButton) {
-      if (!ensureBackend() || !ensureSignedIn()) return;
+      if (!backendReady) {
+        openAuth("signup");
+        return;
+      }
+      if (!ensureSignedIn()) return;
       beginConversation(
         messageButton.dataset.messageListing,
         messageButton.dataset.messageOwner,
