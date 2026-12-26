@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0c">
+    <meta name="description" content="CPM2 oyuncuları için topluluk araç pazarı. Aracını keşfet, ilanını yayınla.">
+    <title>cpmGARAGE — CPM2 Araç Pazarı</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="supabase-config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="cpmGARAGE ana sayfa">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>cpm<span class="brand-accent">GARAGE</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Ana menü">
+          <a class="nav-link active" href="#ilanlar">İlanları keşfet</a>
+          <a class="nav-link" href="#nasil-calisir">Nasıl çalışır?</a>
+        </nav>
+        <a class="button button-small button-outline" href="#ilan-ver"><span aria-hidden="true">＋</span> İlan ver</a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> CPM2 OYUNCULARININ PAZARI</div>
+            <h1>Hayalindeki araca<br>garajda <span class="text-accent">yer aç.</span></h1>
+            <p class="hero-description">CPM2 topluluğunun araçlarını keşfet. Aracını sergile, yeni sahibini bul.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#ilanlar">İlanlara göz at <span aria-hidden="true">↘</span></a>
+              <a class="button button-quiet" href="#ilan-ver">Aracını satışa çıkar <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-proof">
+              <span class="proof-icon" aria-hidden="true">✦</span>
+              <span><strong>Oyuncular için</strong> tasarlandı</span>
+              <span class="proof-divider"></span>
+              <span>Ücretsiz topluluk pazarı</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-label"><span class="live-dot"></span> GARAGE SELECT <span class="art-label-line"></span></div>
+            <div class="art-number">02</div>
+            <div class="car-illustration">
+              <div class="car-glow"></div>
+              <svg viewBox="0 0 660 300" role="presentation">
+                <defs>
+                  <linearGradient id="carPaint" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#ffbd70"/>
+                    <stop offset=".42" stop-color="#ff762f"/>
+                    <stop offset="1" stop-color="#b93816"/>
+                  </linearGradient>
+                  <linearGradient id="windowPaint" x1="0" x2="1">
+                    <stop offset="0" stop-color="#11191d"/>
+                    <stop offset="1" stop-color="#334247"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="335" cy="248" rx="240" ry="24" fill="#ff6826" opacity=".18"/>
+                <path d="M103 204l18-48c7-17 19-28 39-34l105-32c17-5 32-9 52-9h74c24 0 39 6 57 23l47 47 50 12c15 4 23 13 25 27l5 27-26 9H115l-20-9z" fill="url(#carPaint)" stroke="#ffb071" stroke-width="3"/>
+                <path d="M185 146l92-31c15-5 27-8 44-8h36v50H169z" fill="url(#windowPaint)" stroke="#ffb071" stroke-width="2"/>
+                <path d="M369 107h17c20 0 31 5 46 19l34 31h-97z" fill="url(#windowPaint)" stroke="#ffb071" stroke-width="2"/>
+                <path d="M362 106v54M221 161l-4 37M476 159l14 31" fill="none" stroke="#a33d20" stroke-width="3"/>
+                <path d="M114 194h44M503 194h47" stroke="#ffe3c3" stroke-width="7" stroke-linecap="round"/>
+                <path d="M99 210h18M547 213h20" stroke="#3b1811" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="199" cy="211" r="38" fill="#101214" stroke="#777a78" stroke-width="5"/>
+                <circle cx="199" cy="211" r="18" fill="#272c2d" stroke="#ffb071" stroke-width="4"/>
+                <circle cx="475" cy="211" r="38" fill="#101214" stroke="#777a78" stroke-width="5"/>
+                <circle cx="475" cy="211" r="18" fill="#272c2d" stroke="#ffb071" stroke-width="4"/>
+                <path d="M177 211h44M199 189v44M453 211h44M475 189v44" stroke="#ffb071" stroke-width="3"/>
+                <path d="M254 182h113" stroke="#ffd5a9" stroke-width="2" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="art-caption"><span>GARAJIN</span><strong>YENİDEN<br>BAŞLASIN.</strong></div>
+            <div class="art-coordinate">34° 05' 12.8"N <span>•</span> CPM2</div>
+          </div>
+        </section>
+
+        <section class="market-section" id="ilanlar">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">TOPLULUK PAZARI <span class="eyebrow-line"></span></div>
+              <h2>Garajda neler var<span class="text-accent">?</span></h2>
+              <p class="section-subtitle">Oyuncuların paylaştığı araçlara göz at.</p>
+            </div>
+            <a class="button button-primary desktop-post-button" href="#ilan-ver">＋ İlanını yayınla</a>
+          </div>
+
+          <div class="market-toolbar">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Araç veya açıklama ara..." autocomplete="off" aria-label="İlanlarda ara">
+              <kbd>ARA</kbd>
+            </label>
+            <label class="sort-control">
+              <span>SIRALA</span>
+              <select id="sort-select" aria-label="İlanları sırala">
+                <option value="newest">En yeni</option>
+                <option value="price-asc">Fiyat: düşükten yükseğe</option>
+                <option value="price-desc">Fiyat: yüksekten düşüğe</option>
+              </select>
+            </label>
+          </div>
+          <div id="connection-notice" class="connection-notice" role="status" hidden></div>
+          <div id="listing-grid" class="listing-grid" aria-live="polite">
+            <div class="loading-state">Garajlar açılıyor<span class="loading-dots">...</span></div>
+          </div>
+        </section>
+
+        <section class="post-section" id="ilan-ver">
+          <div class="post-intro">
+            <div class="eyebrow">SENİN ARACIN, SENİN HİKÂYEN <span class="eyebrow-line"></span></div>
+            <h2>Garajını<br><span class="text-accent">paylaş.</span></h2>
+            <p>Aracının detaylarını ekle, toplulukla buluştur. İlanını birkaç adımda yayınla.</p>
+            <div class="post-note"><span aria-hidden="true">✦</span> İlan vermek ücretsizdir.</div>
+          </div>
+          <form id="listing-form" class="listing-form">
+            <div class="form-heading">
+              <div><span class="form-kicker">YENİ İLAN</span><h3>Aracını tanıt</h3></div>
+              <span class="form-step">01 <i>/</i> 01</span>
+            </div>
+            <label class="form-label" for="seller-input">Oyuncu adın <span>*</span></label>
+            <input class="form-input" id="seller-input" name="seller" placeholder="Oyundaki kullanıcı adın" maxlength="32" required>
+            <label class="form-label" for="title-input">Araç adı <span>*</span></label>
+            <input class="form-input" id="title-input" name="title" placeholder="Örn. BMW M4 Competition" maxlength="70" required>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="price-input">Fiyat <span>*</span></label>
+                <div class="price-input-wrap"><input class="form-input" id="price-input" name="price" type="number" min="1" max="999999999" step="1" placeholder="0" required><span>CPM2 $</span></div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="image-input">Araç görseli <small>İsteğe bağlı</small></label>
+                <input class="form-input" id="image-input" name="image" type="url" placeholder="https://..." maxlength="500">
+              </div>
+            </div>
+            <label class="form-label" for="description-input">Açıklama <span>*</span></label>
+            <textarea class="form-input form-textarea" id="description-input" name="description" placeholder="Aracının özelliklerini, modifiyelerini ve takas durumunu yaz..." maxlength="500" required></textarea>
+            <button class="button button-primary submit-button" type="submit">İlanı yayınla <span aria-hidden="true">↗</span></button>
+            <p id="form-message" class="form-message" role="status"></p>
+            <p class="form-disclaimer">İlan yayınlayarak CPM2 topluluk kurallarına uyacağını kabul edersin.</p>
+          </form>
+        </section>
+
+        <section class="how-section" id="nasil-calisir">
+          <div class="eyebrow">KOLAYCA BAŞLA <span class="eyebrow-line"></span></div>
+          <div class="how-grid">
+            <div><span class="how-number">01</span><h3>Garajı keşfet</h3><p>Topluluğun ilanlarını incele, sana uygun aracı bul.</p></div>
+            <div><span class="how-number">02</span><h3>İlanını oluştur</h3><p>Aracın, fiyatın ve açıklamanla kendi ilanını paylaş.</p></div>
+            <div><span class="how-number">03</span><h3>Oyuncuyla buluş</h3><p>İlan sahibine oyun içinden ulaş, alışverişi oyunda tamamla.</p></div>
+          </div>
+          <p class="safety-note"><span aria-hidden="true">ⓘ</span> cpmGARAGE oyuncular arasında buluşma noktasıdır; oyun içi takasları veya ödemeleri yönetmez.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>cpm<span class="brand-accent">GARAGE</span></span></a>
+        <span>CPM2 topluluğu için, oyuncular tarafından.</span>
+        <span class="footer-right">Bağımsız topluluk projesi <span class="footer-dot">•</span> 2026</span>
+      </footer>
+    </div>
+  </body>
+</html>
